@@ -39,7 +39,7 @@ int render(struct toparse *top, struct utsname *info)
     {
         rws++;
         cls = max(cls, strlen(data));
-        printf(data);
+        fputs(data, stdout);
     }
 
     int tpidx = ((rws > 5) ? rws - 5 : rws) / 2;
