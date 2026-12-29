@@ -45,15 +45,15 @@ int render(struct toparse *top, struct utsname *info)
     int tpidx = ((rws > 5) ? rws - 5 : rws) / 2;
 
     GOTOYX(tpidx++, cls + 2);
-    printf("memtotal: %s\n", top->memtotal);
+    printf("%s %s\n", FTMEMT, top->memtotal);
     GOTOYX(tpidx++, cls + 2);
-    printf("memavail: %s\n", top->memavail);
+    printf("%s %s\n", FTMEMA, top->memavail);
     GOTOYX(tpidx++, cls + 2);
-    printf("cpumodelname: %s\n", top->cpumodelname);
+    printf("%s %s\n", FTCPUN, top->cpumodelname);
     GOTOYX(tpidx++, cls + 2);
-    printf("prettyname: %s\n", top->prettyname);
+    printf("%s %s\n", FTPRTN, top->prettyname);
     GOTOYX(tpidx++, cls + 2);
-    printf("Kernel: %s %s\n", info->sysname, info->release);
+    printf("%s %s %s\n", FTKRNL, info->sysname, info->release);
 
     GOTOYX(max(rws, tpidx), 0);
 
@@ -104,7 +104,15 @@ int fetchprettyname(struct toparse *top)
         {
             size_t len = strlen(data);
             memcpy(top->prettyname, data + 12, len - 13);
-            top->prettyname[len-13] = '\0';
+
+            int temp = 13;
+            if(top->prettyname[0] == '"')
+            {
+                memmove(top->prettyname, top->prettyname + 1, len - 14);
+                temp = 15;
+            }
+
+            top->prettyname[len - temp] = '\0';
             break;
         }
     }
