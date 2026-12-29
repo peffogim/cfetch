@@ -1,0 +1,1 @@
+#define PATHLOGO "./cfetch.txt"
