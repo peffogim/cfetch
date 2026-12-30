@@ -10,7 +10,6 @@
 #define max(x, y) (((x) > (y)) ? (x) : (y))
 
 #define CLEAR() printf("\x1b[H\x1b[2J")
-#define CLEARROW() printf("\r\x1b[2K")
 #define GOTOYX(row, col) printf("\x1b[%d;%dH", (row) + 1, (col) + 1)
 
 struct toparse
@@ -39,7 +38,7 @@ int render(struct toparse *top, struct utsname *info)
     {
         rws++;
         cls = max(cls, strlen(data));
-        fputs(data, stdout);
+        fprintf(stdout, "%s%s%s", FTDRW);
     }
 
     int tpidx = ((rws > 5) ? rws - 5 : rws) / 2;
